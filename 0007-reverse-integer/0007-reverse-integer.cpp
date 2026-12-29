@@ -5,11 +5,8 @@ public:
         while(x!=0){
             int rem = x % 10;
 
-            if (rev > 214748364 || rev < -214748364 ||
-                (rev == 214748364 && rem > 7) ||
-                (rev == -214748364 && rem < -8)) {
-                return 0;
-            }
+           if (rev > INT_MAX / 10 || rev < INT_MIN / 10)
+    return 0;
 
             rev = rem + rev * 10;
             x = x/10;
